@@ -1,23 +1,34 @@
-from contextlib import contextmanager
+from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
+from sqlalchemy.orm import sessionmaker
+from typing import AsyncGenerator
 
-from sqlalchemy import create_engine
-from sqlalchemy.orm import Session
+from src.config import settings
 
-from src.config import Settings
-
-settings = Settings()
-
-engine = create_engine(str(settings.postgres_url))
+try:
+    from src.models import Base
+except ImportError:
+    from src.models.base import Base
 
 
-@contextmanager
-async def get_session() -> Session:
-    session: Session = Session(engine)
-    try:
-        yield session
-        session.commit()
-    except Exception:
-        session.rollback()
-        raise
-    finally:
-        session.close()
+engine = create_async_engine(
+    str(settings.postgres_url),
+    echo=True,
+    pool_pre_ping=True,
+)
+
+AsyncSessionLocal = sessionmaker(
+    engine,
+    class_=AsyncSession,
+    expire_on_commit=False,
+)
+
+async def get_session() -> AsyncGenerator[AsyncSession, None]:
+    async with AsyncSessionLocal() as session:
+        try:
+            yield session
+            await session.commit()
+        except Exception:
+            await session.rollback()
+            raise
+        finally:
+            session.close()

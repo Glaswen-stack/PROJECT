@@ -4,14 +4,12 @@ from uuid import UUID, uuid4
 
 metadata = sa.MetaData()
 
-
 class BaseServiceModel:
     """Базовый класс для таблиц сервиса."""
 
     @classmethod
     def on_conflict_constraint(cls) -> tuple | None:
         return None
-
 
 Base: DeclarativeMeta = declarative_base(metadata=metadata, cls=BaseServiceModel)
 
