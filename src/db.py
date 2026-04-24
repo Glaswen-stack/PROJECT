@@ -31,4 +31,16 @@ async def get_session() -> AsyncGenerator[AsyncSession, None]:
             await session.rollback()
             raise
         finally:
-            session.close()
+            await session.close()
+
+
+async def init_db():
+    """Создаёт таблицы, если они не существуют."""
+    # Убедитесь, что все модели импортированы до вызова create_all
+    from src.author.models import AuthorModel
+    from src.book.models import BookModel
+
+    async with engine.begin() as conn:
+        # Этот метод создаст только отсутствующие таблицы
+        await conn.run_sync(Base.metadata.create_all)
+    print("Database initialized (tables created if not exists).")

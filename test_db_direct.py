@@ -6,7 +6,7 @@ from sqlalchemy import text
 
 async def test():
 
-    url = "postgresql+asyncpg://postgres:123456@localhost:5434/postgres"
+    url = "postgresql+asyncpg://postgres:123456@localhost:5432/postgres"
 
     print(f"Connecting to: {url}")
 

@@ -7,7 +7,7 @@ import uuid
 
 
 async def create_tables():
-    url = "postgresql+asyncpg://postgres:123456@localhost:5434/postgres"
+    url = "postgresql+asyncpg://postgres:123456@localhost:5432/postgres"
     engine = create_async_engine(url, echo=True)
 
     metadata = MetaData()

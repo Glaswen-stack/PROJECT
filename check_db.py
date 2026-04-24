@@ -5,7 +5,7 @@ from sqlalchemy import text
 
 
 async def check():
-    url = "postgresql+asyncpg://postgres:123456@localhost:5434/postgres"
+    url = "postgresql+asyncpg://postgres:123456@localhost:5432/postgres"
     print(f"Подключение к: {url}")
 
     engine = create_async_engine(url, echo=True)
